@@ -114,6 +114,11 @@
 - **Anti-Morphing Standard (Linear Blend vs MCI):**
   - Video interpolation in rendering pipelines must strictly employ linear frame blending (`minterpolate=mi_mode=blend`) rather than optical-flow block matching (`mi_mode=mci`), eliminating warped anatomy, melting skin, and distorted hands across adjacent frames.
   - Visual prompts for character dialogue must mandate locked static tripod camera framing, subtle natural breathing, and still hands to avoid complex hand-to-face interaction artifacts.
+- **Calm Cinematic Camera Velocity & Anti-Hyperkinetic Invariant:**
+  - Diffusion models (Wan2.1, AnimateDiff) must NEVER be instructed with hyper-kinetic motion commands like `"dynamic sweeping pan"`, `"kinetic forward push-in"`, `"continuous optical motion"`, or `"orbital tracking"`. Such phrasing induces dizzying high-velocity motion blur ("train window" effect).
+  - All scene shot prompts must prioritize calm, grounded documentary grammar: locked tripod framing with subtle natural environmental drift, slow 1.01x forward drift on track, or gentle steadicam glide.
+  - Video negative prompts must strictly enforce: `"fast camera, rapid panning, whip-pan, fast zoom, rushing camera, frantic motion, dizzying movement, camera shake"`.
+  - OpenCV Ken Burns fallback zoom must strictly employ subtle documentary scaling ($\leq 1.8\%$, `scale = 1.018`), strictly eliminating jarring 8% snap-zooms.
 - **Mathematical Outro Hold & Fade Timing Invariant:**
   - Videos must NEVER begin fading to black or attenuating narration audio while speech is still playing.
   - The fade-out must strictly be calculated from the conclusion of dialogue:

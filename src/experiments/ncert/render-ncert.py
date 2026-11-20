@@ -759,7 +759,7 @@ def render_subpixel_kb(img_path, out_clip_path, duration_sec, shot_idx, encoder_
         for i in range(total_frames):
             progress = i / float(total_frames)
             ease = 0.5 * (1.0 - math.cos(progress * math.pi))
-            scale = (1.0 + 0.08 * ease) if zoom_in else (1.08 - 0.08 * ease)
+            scale = (1.0 + 0.018 * ease) if zoom_in else (1.018 - 0.018 * ease)
             M = cv2.getRotationMatrix2D(center, 0.0, scale)
             M[0, 2] += (1920.0 / 2.0) - center[0]
             M[1, 2] += (1080.0 / 2.0) - center[1]
@@ -1575,7 +1575,7 @@ class WanT4OptimizedEngine:
             for i in range(total_frames):
                 progress = i / float(total_frames)
                 ease = 0.5 * (1.0 - math.cos(progress * math.pi))
-                scale = (1.0 + 0.08 * ease) if zoom_in else (1.08 - 0.08 * ease)
+                scale = (1.0 + 0.018 * ease) if zoom_in else (1.018 - 0.018 * ease)
                 M = cv2.getRotationMatrix2D(center, 0.0, scale)
                 M[0, 2] += (1920.0 / 2.0) - center[0]
                 M[1, 2] += (1080.0 / 2.0) - center[1]
@@ -1612,10 +1612,10 @@ class WanT4OptimizedEngine:
         motion_tag = f", {motion_directive[:100]}" if motion_directive else ""
 
         shot_variations = [
-            (f"cinematic dynamic tracking dolly shot with continuous optical motion{motion_tag}, vivid atmospheric depth", scene_idx * 19 + 3),
-            (f"dynamic sweeping pan across scene action{motion_tag}, living environmental motion, fluid camera movement", scene_idx * 19 + 7),
-            (f"low-angle kinetic forward push-in{motion_tag}, active environmental atmosphere, continuous camera motion", scene_idx * 19 + 11),
-            (f"smooth continuous orbital tracking move{motion_tag}, dynamic optical perspective, fluid motion", scene_idx * 19 + 15),
+            (f"locked tripod cinematic framing{motion_tag}, natural environmental atmosphere, subtle character breathing, stable horizon, crisp documentary focus", scene_idx * 19 + 3),
+            (f"slow steady cinematic 1.01x forward drift on track{motion_tag}, rigid stable architecture, calm optical depth, balanced dynamic contrast", scene_idx * 19 + 7),
+            (f"steady medium perspective{motion_tag}, gentle controlled steadicam glide, authentic lighting, sharp focal point", scene_idx * 19 + 11),
+            (f"calm over-the-shoulder viewpoint{motion_tag}, locked camera position, natural subject motion, atmospheric depth", scene_idx * 19 + 15),
         ]
 
         vb = visual_bible or {}
@@ -1655,13 +1655,14 @@ class WanT4OptimizedEngine:
 
             clean_prompt = (
                 f"{grounding_prefix}{prompt[:220]}, {var_text}, modern digital cinema, sharp high-definition focus, "
-                f"vivid natural colors, documentary broadcast quality, continuous living motion, "
+                f"vivid natural colors, documentary broadcast quality, subtle natural motion, "
                 f"unlabeled telemetry displays, zero text, zero letters, zero numbers"
             )
             neg_prompt = (
                 f"{bible_neg}"
                 f"{domain_neg}"
                 f"{spatial_neg}"
+                "fast camera, rapid panning, whip-pan, fast zoom, rushing camera, frantic motion, dizzying movement, camera shake, "
                 "horror, choking, strangling, neck grabbing, violence, assault, aggression, threat, painful grimace, distress, screaming, blood, "
                 "inconsistent face, multiple different faces, female model, woman reading magazine, modern clothing, casual clothing, t-shirt, jeans, hoodie, "
                 "mutated hands, extra fingers, missing fingers, fused fingers, distorted hands, morphing face, melting skin, warped anatomy, "

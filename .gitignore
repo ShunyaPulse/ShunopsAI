@@ -27,6 +27,8 @@ output/
 # OS / editor
 .DS_Store
 Thumbs.db
+*.db
+api_logs.db
 .vscode/
 .idea/
 

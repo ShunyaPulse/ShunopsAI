@@ -185,7 +185,7 @@ CRITICAL DIRECTIVES:
     {
       "narration": "<Exact words spoken in Hindi by voice ${voice}>",
       "caption": "<Exact English translation in pure English language and Roman alphabet for on-screen subtitles>",
-      "visual_prompt": "<Ultra-detailed cinematic video prompt in English: active camera movement (smooth tracking dolly/forward push-in/sweeping pan), lens, continuous subject action matching narration, volumetric lighting, dynamic environmental motion, clean text-free screens>",
+      "visual_prompt": "<Ultra-detailed cinematic video prompt in English: steady cinematic camera (locked tripod framing/slow 1.01x push-in/gentle steadicam glide, NO fast pans or zooms), lens, natural subject action matching narration, volumetric lighting, calm environmental depth, clean text-free screens>",
       "tone": "<Emotional delivery tone: exactly one of 'excited' | 'suspense' | 'dramatic' | 'somber' | 'neutral'>"
     }
   ]
