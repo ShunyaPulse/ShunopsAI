@@ -260,17 +260,20 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
-      # Authenticate to GCP using Service Account
+      # Authenticate to GCP using Service Account (disabled when Cloud Run billing is off; Render auto-deploys from main)
       - name: Google Auth
+        if: vars.ENABLE_CLOUD_RUN_DEPLOY == 'true'
         uses: google-github-actions/auth@v3
         with:
           credentials_json: ${{ secrets.GCP_CREDENTIALS }}
 
       - name: Set up Cloud SDK
+        if: vars.ENABLE_CLOUD_RUN_DEPLOY == 'true'
         uses: google-github-actions/setup-gcloud@v2
 
       # Deploy pre-built GHCR image directly to Cloud Run
       - name: Deploy to Cloud Run
+        if: vars.ENABLE_CLOUD_RUN_DEPLOY == 'true'
         run: |
           IMAGE=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}" | tr '[:upper:]' '[:lower:]')
           echo "🚀 Deploying $IMAGE to Cloud Run (asia-south1)..."
